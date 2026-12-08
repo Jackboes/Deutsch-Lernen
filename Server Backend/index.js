@@ -80,7 +80,7 @@ const outputFolder = path.join(
     "audio",
     "vocabulary",
     "A2-Level-Vocab",
-    "Personal-Information"
+    "Food-Drinks"
 );
 
 // Create the folder if it doesn't exist
@@ -99,57 +99,57 @@ function createFileName(word) {
 }
 
 // Generate audio for every word
-// for (const item of personalInfoTwo) {
-//     const word = item.word;
-//     const fileName = `${createFileName(word)}.wav`;
-//     const filePath = path.join(outputFolder, fileName);
+for (const item of foodDrinks) {
+    const word = item.word;
+    const fileName = `${createFileName(word)}.wav`;
+    const filePath = path.join(outputFolder, fileName);
 
-//     // Skip files that already exist
-//     if (fs.existsSync(filePath)) {
-//         console.log(`Already exists: ${fileName}`);
-//         continue;
-//     }
+    // Skip files that already exist
+    if (fs.existsSync(filePath)) {
+        console.log(`Already exists: ${fileName}`);
+        continue;
+    }
 
-//     try {
-//         console.log(`Generating audio for: ${word}`);
+    try {
+        console.log(`Generating audio for: ${word}`);
 
-//         const response = await ai.models.generateContent({
-//             model: "gemini-3.8-flash-tts",
-//             contents: [{
-//                 role: "user",
-//                 parts: [{ text: word }]
-//             }],
-//             config: {
-//                 responseModalities: ["AUDIO"],
-//                 speechConfig: {
-//                     voiceConfig: {
-//                         prebuiltVoiceConfig: {
-//                             voiceName: "Kore",
+        const response = await ai.models.generateContent({
+            model: "gemini-3.8-flash-tts",
+            contents: [{
+                role: "user",
+                parts: [{ text: word }]
+            }],
+            config: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                    voiceConfig: {
+                        prebuiltVoiceConfig: {
+                            voiceName: "Kore",
                             
-//                         }
-//                     }
-//                 }
-//             }
-//         });
+                        }
+                    }
+                }
+            }
+        });
 
-//         const audioData =
-//             response.candidates[0].content.parts[0].inlineData.data;
+        const audioData =
+            response.candidates[0].content.parts[0].inlineData.data;
 
-//         const audioBuffer = Buffer.from(audioData, "base64");
+        const audioBuffer = Buffer.from(audioData, "base64");
 
-//         fs.writeFileSync(filePath, audioBuffer);
+        fs.writeFileSync(filePath, audioBuffer);
 
-//         console.log(`Saved: ${fileName}`);
+        console.log(`Saved: ${fileName}`);
 
-//         // Wait one second before requesting the next word
-//         await new Promise(resolve => setTimeout(resolve, 1000));
+        // Wait one second before requesting the next word
+        await new Promise(resolve => setTimeout(resolve, 1000));
 
-//     } catch (error) {
-//         console.error(`Failed to generate: ${word}`, error.message);
-//     }
-// }
+    } catch (error) {
+        console.error(`Failed to generate: ${word}`, error.message);
+    }
+}
 
-// console.log("Audio generation finished.");
+console.log("Audio generation finished.");
 
 
 // Database connection setup using pg 
@@ -265,37 +265,70 @@ deutLern.get("/personalInfo-a2",async (req,res)=>{
 });
 
 // #2 Family & Relationships
-deutLern.get("/familyRelations-a2",(req,res)=>{
-    res.render("VocabularyCardLevelTwo/familyRelation",
-        {vocabulary:familyRelations, title:"Family & Relationships",vocabJs:"familyRelation-level-two.js",pageJs:"vocard.js",
+deutLern.get("/familyRelations-a2",async (req,res)=>{
+
+    try {
+        const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 2");
+         res.render("VocabularyCardLevelTwo/familyRelation",
+            {vocabulary: result.rows, title: "Family & Relationships",vocabJs: "familyRelation-level-two.js",pageJs: "vocard.js",
             audioLevel:"A2-Level-Vocab", audioTopic: "Family-Relationships"
-        }
-    );
+            }
+        );
+        
+    }
+    catch (error) {
+
+        console.error(error);
+        res.status(500).send("Error fetching vocabulary");
+
+    }
 });
+
+       
 
 // #3 House & Household
-deutLern.get("/houseHold-a2",(req,res)=>{
-    res.render("VocabularyCardLevelTwo/houseHold",
-        {vocabulary:houseHold, title:"House & Household",vocabJs:"houseHold-level-two.js",pageJs:"vocard.js",
+deutLern.get("/houseHold-a2", async (req,res)=>{
+
+    try {
+        const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 3");
+        res.render("VocabularyCardLevelTwo/houseHold",
+            {vocabulary: result.rows, title:"House & Household",vocabJs:"houseHold-level-two.js",pageJs:"vocard.js",
             audioLevel:"A2-Level-Vocab", audioTopic: "House-Hold"
-        }
-    );
+            }
+        );
+    }
+    catch (error) {
+        console.error(error);
+        res.status(500).send("Error fetching vocabulary");
+    }
 });
 
+
 // #4 Food & Drinks
-deutLern.get("/foodDrinks-a2",(req,res)=>{
-    res.render("VocabularyCardLevelTwo/foodDrinks",
-        {vocabulary:foodDrinks, title:"Food & Drinks",vocabJs:"foodDrinks-level-two.js",pageJs:"vocard.js",
+deutLern.get("/foodDrinks-a2", async (req,res)=>{
+
+    try {
+        const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 4");
+         res.render("VocabularyCardLevelTwo/foodDrinks",
+        {vocabulary:result.rows, title:"Food & Drinks",vocabJs:"foodDrinks-level-two.js",pageJs:"vocard.js",
             audioLevel:"A2-Level-Vocab", audioTopic: "Food-Drinks"
         }
     );
+    }
+
+    catch (error) {
+        console.error(error);
+        res.status(500).send("Error fetching vocabulary");
+    } 
 });
 
 
 // #5 Shopping
 deutLern.get("/shoppingClothes-a2",(req,res)=>{
     res.render("VocabularyCardLevelTwo/shopping",
-        {vocabulary:shoppingClothes, title:"Shopping & Clothes",vocabJs:"shopping-level-two.js",pageJs:"vocard.js"}
+        {vocabulary:shoppingClothes, title:"Shopping & Clothes",vocabJs:"shopping-level-two.js",pageJs:"vocard.js",
+            audioLevel:"A2-Level-Vocab", audioTopic: "Shopping-Clothes"
+        }
     );
 });
 
@@ -303,7 +336,9 @@ deutLern.get("/shoppingClothes-a2",(req,res)=>{
 // #6 Travel Vaccation
 deutLern.get("/travelVaccation-a2",(req,res)=>{
     res.render("VocabularyCardLevelTwo/travel",
-        {vocabulary:travelVaccation, title:"Travel & Vaccaction",vocabJs:"travelVacc-level-two.js",pageJs:"vocard.js"}
+        {vocabulary:travelVaccation, title:"Travel & Vaccaction",vocabJs:"travelVacc-level-two.js",pageJs:"vocard.js",
+            audioLevel:"A2-Level-Vocab", audioTopic: "Travel-Vacation"
+        }
     );
 });
 
@@ -311,10 +346,25 @@ deutLern.get("/travelVaccation-a2",(req,res)=>{
 // #7 Transport & City
 deutLern.get("/transportCity-a2",(req,res)=>{
     res.render("VocabularyCardLevelTwo/transportCity",
-        {vocabulary:transportsCity, title:"Transport & City",vocabJs:"transportCity-level-two.js",pageJs:"vocard.js"}
+        {vocabulary:transportsCity, title:"Transport & City",vocabJs:"transportCity-level-two.js",pageJs:"vocard.js",
+             audioLevel:"A2-Level-Vocab", audioTopic: "Transport-City"
+        }
     );
 });
 
+// #8 Work & Professions
+deutLern.get("/workProfessions-a2",(req,res)=>{
+    res.render("VocabularyCardLevelTwo/workProfessions",
+        {vocabulary:workProfessions, title:"Work & Professions",vocabJs:"workProfessions-level-two.js",pageJs:"vocard.js"}
+    );
+});
+
+// #9 School & University
+deutLern.get("/schoolUniversity-a2",(req,res)=>{
+    res.render("VocabularyCardLevelTwo/schoolUniversity",
+        {vocabulary:schoolUni, title:"School & University",vocabJs:"schoolUni-level-two.js",pageJs:"vocard.js"}
+    );
+});
 
 
 deutLern.get("/A2-Level-Flashcards",(req,res)=>{
