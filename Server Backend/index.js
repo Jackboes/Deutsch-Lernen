@@ -324,13 +324,22 @@ deutLern.get("/foodDrinks-a2", async (req,res)=>{
 
 
 // #5 Shopping
-deutLern.get("/shoppingClothes-a2",(req,res)=>{
-    res.render("VocabularyCardLevelTwo/shopping",
-        {vocabulary:shoppingClothes, title:"Shopping & Clothes",vocabJs:"shopping-level-two.js",pageJs:"vocard.js",
+deutLern.get("/shoppingClothes-a2",async(req,res)=>{
+    try {
+        const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 5");
+        res.render("VocabularyCardLevelTwo/shopping",
+            {vocabulary: result.rows, title:"Shopping & Clothes",vocabJs:"shopping-level-two.js",pageJs:"vocard.js",
             audioLevel:"A2-Level-Vocab", audioTopic: "Shopping-Clothes"
-        }
-    );
+            }
+        );
+    }
+    catch (error) {
+        console.error(error);
+        res.status(500).send("Error fetching vocabulary");
+    }
+
 });
+
 
 
 // #6 Travel Vaccation
