@@ -343,12 +343,20 @@ deutLern.get("/shoppingClothes-a2",async(req,res)=>{
 
 
 // #6 Travel Vaccation
-deutLern.get("/travelVaccation-a2",(req,res)=>{
-    res.render("VocabularyCardLevelTwo/travel",
-        {vocabulary:travelVaccation, title:"Travel & Vaccaction",vocabJs:"travelVacc-level-two.js",pageJs:"vocard.js",
+deutLern.get("/travelVaccation-a2",async(req,res)=>{
+    try {
+        const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 6");
+         res.render("VocabularyCardLevelTwo/travel",
+        {vocabulary:result.rows, title:"Travel & Vaccaction",vocabJs:"travelVacc-level-two.js",pageJs:"vocard.js",
             audioLevel:"A2-Level-Vocab", audioTopic: "Travel-Vacation"
         }
     );
+    }
+    catch (error) {
+        console.error(error);
+        res.status(500).send("Error fetching vocabulary");
+    }
+   
 });
 
 
