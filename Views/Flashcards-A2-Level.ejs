@@ -1,297 +1,71 @@
-<%- include('partials/header',{title: "A2 Level Flashcards", pageCss: "flashcards-a2-level.css"})  %>
+<%- include('partials/header', { title: "A2 Level Flashcards", pageCss: "flashcards-a2-level.css" }) %>
 
 <div class="container text-center">
 
+    <div class="w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
 
-  <div class="row">
+        <!-- Header -->
+        <div class="flex justify-between items-start">
 
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px;">
-            <div class="topic-header">
-               
-                <h3>Personal Information</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
+            <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                A2 Level
+            </span>
 
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
+            <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                <i class="bi bi-person-bounding-box text-xl"></i>
+            </button>
 
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling personal information vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-person-lines-fill"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
         </div>
-    </div>    
 
+        <!-- Course Information -->
+        <div class="flex gap-4 mt-2">
 
+            <div class="w-2 self-stretch !rounded-full bg-[#D9323B] shrink-0"></div>
 
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #D9323B;">
-            <div class="topic-header">
-               
-                <h3>Family Relationships</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
+            <div>
+                <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                    Personal Information
+                </h3>
 
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
+                <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                    Recall what you learned about yourself in
+                    <br>
+                    German. With this flashcard set, you can
+                    <br>
+                    practice your personal information
+                    <br>
+                    vocabulary and phrases.
                 </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-people"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
             </div>
+
         </div>
-    </div> 
 
+        <!-- Divider -->
+        <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
 
-     <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #FFD93D;">
-            <div class="topic-header">
-               
-                <h3>Home & Household</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
+        <!-- Footer -->
+        <div class="flex justify-between items-end mt-auto">
 
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
+            <div class="flex flex-col gap-2 text-sm">
+                <div class="flex items-center gap-2">
+                    <i class="bi bi-clock text-black-500"></i>
+                    <span>5 min</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="bi bi-list-check text-black-500"></i>
+                    <span>25 words</span>
                 </div>
             </div>
 
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
+            <button class="bg-[#E2574F] hover:bg-[#B82530] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                Get Started
+                <i class="bi bi-chevron-right"></i>
+            </button>
 
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-house-door-fill"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
         </div>
-    </div> 
 
-</div>
-
-<div class="row">
-
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #B2B2E8;">
-            <div class="topic-header">
-               
-                <h3>Food & Drinks</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
-
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-egg"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
-        </div>
-    </div> 
-
-
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #7460EB;">
-            <div class="topic-header">
-               
-                <h3>Shopping & Clothes</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
-
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-bag-check"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
-        </div>
-    </div> 
-
-
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #497EE5;">
-            <div class="topic-header">
-               
-                <h3>Travel & Holidays</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
-
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-suitcase"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
-        </div>
-    </div> 
-
-</div>
-
-
-<div class="row">
-
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #9AE85D;">
-            <div class="topic-header">
-               
-                <h3>Transport & City</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
-
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-bus-front"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
-        </div>
     </div>
 
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #BFEFA6;">
-            <div class="topic-header">
-               
-                <h3>Work & Profession</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
-
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-person-workspace"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="col">
-        <div class="topic-card" style="margin-top: 80px; border: 3.5px solid #A6CCB4;">
-            <div class="topic-header">
-               
-                <h3>School & University</h3>
-                <!-- <img src="/images/Flashcard-images/Personal.svg" alt="Personal Information" class="topic-image"> -->
-
-                <div class="topic-info">
-                    <span><i class="bi bi-list-task"></i> 25</span>
-                    <span class="separator">|</span>
-                    <span><i class="bi bi-alarm"></i> 5 min</span>
-
-                    <span class="topic-level badge">A2 Level</span>
-                </div>
-            </div>
-
-            <div class="topic-body">
-                <p>
-                    Practice recalling family-related and relationship vocabulary in German. 
-                </p>
-
-                <div class="topic-footer">
-                    <button class="stats-btn"><i class="bi bi-book"></i></button>
-                    <button class="start-btn">Start <i class="bi bi-skip-start"></i></button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
 </div>
-
 
 <%- include('partials/footer', { pageJs: 'vocab.js' }) %>
-
-
-
-   
-
-
-
-
-
