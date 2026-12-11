@@ -1,67 +1,597 @@
+
 <%- include('partials/header', { title: "A2 Level Flashcards", pageCss: "flashcards-a2-level.css" }) %>
 
 <div class="container text-center">
 
-    <div class="w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+    <!-- Row 1 -->
+    <div class="row">
 
-        <!-- Header -->
-        <div class="flex justify-between items-start">
+        <!-- #1 Personal Information -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
 
-            <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
-                A2 Level
-            </span>
+                <div class="flex justify-between items-start">
 
-            <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
-                <i class="bi bi-person-bounding-box text-xl"></i>
-            </button>
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
 
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-person-bounding-box text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#E2574F] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Personal Information
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#E2574F] hover:bg-[#B82530] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
         </div>
 
-        <!-- Course Information -->
-        <div class="flex gap-4 mt-2">
+        <!-- #2 Family & Relationships -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
 
-            <div class="w-2 self-stretch !rounded-full bg-[#D9323B] shrink-0"></div>
+                <div class="flex justify-between items-start">
 
-            <div>
-                <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
-                    Personal Information
-                </h3>
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
 
-                <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
-                    Recall what you learned about yourself in
-                    <br>
-                    German. With this flashcard set, you can
-                    <br>
-                    practice your personal information
-                    <br>
-                    vocabulary and phrases.
-                </p>
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-people-fill text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#587A9E] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Family & Relationships
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#587A9E] hover:bg-[#3D5875] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
             </div>
-
         </div>
 
-        <!-- Divider -->
-        <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+        <!-- #3 House & Household -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
 
-        <!-- Footer -->
-        <div class="flex justify-between items-end mt-auto">
+                <div class="flex justify-between items-start">
 
-            <div class="flex flex-col gap-2 text-sm">
-                <div class="flex items-center gap-2">
-                    <i class="bi bi-clock text-black-500"></i>
-                    <span>5 min</span>
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-house-door-fill text-xl"></i>
+                    </button>
+
                 </div>
-                <div class="flex items-center gap-2">
-                    <i class="bi bi-list-check text-black-500"></i>
-                    <span>25 words</span>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#F9D976] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            House & Household
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
                 </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#F9D976] hover:bg-[#E6B832] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
             </div>
+        </div>
 
-            <button class="bg-[#E2574F] hover:bg-[#B82530] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
-                Get Started
-                <i class="bi bi-chevron-right"></i>
-            </button>
+    </div>
 
+
+    <!-- Row 2 -->
+    <div class="row">
+
+        <!-- #4 Food & Drinks -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+
+                <div class="flex justify-between items-start">
+
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-fork-knife text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#756ED1] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Food & Drinks
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#918BFF] hover:bg-[#756ED1] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- #5 Shopping & Clothings -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+
+                <div class="flex justify-between items-start">
+
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-bag-fill text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#6C63FF] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Shopping & Clothings
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#6C63FF] hover:bg-[#5B52E8] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- #6 Travel & Holidays -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+
+                <div class="flex justify-between items-start">
+
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-suitcase-fill text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#0D6FFD] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Travel & Holidays
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#0D6FFD] hover:bg-[#0B5ED7] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Row 3 -->
+    <div class="row">
+
+        <!-- #7 Transport & City -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+
+                <div class="flex justify-between items-start">
+
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-bus-front-fill text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#7EFD3C] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Transport & City
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#7EFD3C] hover:bg-[#65E326] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- #8 Work & Professions -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+
+                <div class="flex justify-between items-start">
+
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-briefcase-fill text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#B5F293] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            Work & Professions
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#B5F293] hover:bg-[#9AD978] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- #9 School & University -->
+        <div class="col">
+            <div class="topic-card w-[350px] min-h-[340px] bg-white rounded-[28px] pt-6 pr-6 pb-8 pl-8 mt-25 shadow-md flex flex-col text-left">
+
+                <div class="flex justify-between items-start">
+
+                    <span class="text-[10px] text-red-600 bg-red-200 px-3 py-1.5 rounded-full mt-1 ml-2">
+                        A2 Level
+                    </span>
+
+                    <button class="w-10 h-10 !rounded-full bg-grey-150 text-black-600 flex items-center justify-center shrink-0">
+                        <i class="bi bi-mortarboard-fill text-xl"></i>
+                    </button>
+
+                </div>
+
+                <div class="flex gap-4 mt-2">
+
+                    <div class="w-2 self-stretch !rounded-full bg-[#98D2AC] shrink-0"></div>
+
+                    <div>
+                        <h3 class="!text-2xl font-bold text-gray-900 whitespace-nowrap !mb-2">
+                            School & University
+                        </h3>
+
+                        <p class="text-[13px] text-gray-500 leading-relaxed !mb-0 font-['Lato']">
+                            Learn vocabulary related to your family members and relationships in German.
+                            <br>
+                            German. With this flashcard set, you can
+                            <br>
+                            practice your personal information
+                            <br>
+                            vocabulary and phrases.
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="w-[70%] mx-auto !mt-8 !mb-6 border-gray-100 !opacity-100">
+
+                <div class="flex justify-between items-end mt-auto">
+
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-clock text-black-500"></i>
+                            <span>5 min</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-list-check text-black-500"></i>
+                            <span>25 words</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-[#98D2AC] hover:bg-[#7DBB94] text-white px-7 py-3 !rounded-full text-xs font-bold flex items-center gap-3 shadow-lg shadow-[#E2574F]/30 transition">
+                        Get Started
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
         </div>
 
     </div>
