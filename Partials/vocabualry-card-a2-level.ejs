@@ -30,12 +30,12 @@
     <div class="card shadow h-100 border border-3" style="border-color: #2D4059 !important;">
         <div class="card-body">
             <div class="d-flex justify-content-md-end">
-                <button class="sound-btn">
+                <button class="sound-btn" data-word="<%= vocabulary[0].word %>">
                     <img src="/images/Vocabulary-images/TTS.png" alt="Pronunciation-Button">
                 </button>
             </div>
 
-            <img src="<%= vocabulary[0].imagePath %>" alt="<%= vocabulary[0].word %>" class="img-fluid mx-auto img mb-3" style="max-height: 150px; width: auto;">
+            <img src="<%= vocabulary[0].image %>" alt="<%= vocabulary[0].word %>" class="img-fluid mx-auto img mb-3" style="max-height: 150px; width: auto;">
 
             <h3 class="card-title text-center word mt-2" style="color:#2D4059;">
                 <%= vocabulary[0].word %>
@@ -66,6 +66,10 @@
 <!-- Here we wrote this line buz my server and EJS know what is inside vocabulary but my vocard.js which is the one running in the 
  browser does not know what is inside vocabulary so for that to know I wrote this line of code
  JSON.stringify() basically converts JS array/objects into a JSON format which can be embedded into the broweser -->
+<script>
+const audioLevel = "<%= audioLevel%>";
+const audioTopic = "<%= audioTopic%>";
+</script>
 <script src="/js/vocard.js" charset="UTF-8"></script>
 </body>
 </html>
