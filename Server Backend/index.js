@@ -49,8 +49,15 @@ deutLern.use(express.json());
 
 deutLern.use(express.static(join(__dirname, "public")));
 
-deutLern.get("/index", (req, res) => {
-    res.render("index",{title: "Deutsch Lernen", pageCss: "home.css", pageJs: "index.js"});
+deutLern.get("/index", async (req, res) => {
+    try {
+        const result = await db.query("SELECT * FROM facts_germany");
+        res.render("index",{title: "Deutsch Lernen", fact: result.rows, pageCss: "home.css", pageJs: "index.js"});
+    } 
+    catch (error) {
+        console.error("Error fetching facts:", error);
+        res.status(500).send("Error fetching facts");
+    }
 });
 
 deutLern.get("/about", (req, res) => {
@@ -80,7 +87,7 @@ const outputFolder = path.join(
     "audio",
     "vocabulary",
     "A2-Level-Vocab",
-    "Food-Drinks"
+    "Shopping-Clothes"
 );
 
 // Create the folder if it doesn't exist
@@ -99,7 +106,7 @@ function createFileName(word) {
 }
 
 // Generate audio for every word
-for (const item of foodDrinks) {
+for (const item of shoppingClothes) {
     const word = item.word;
     const fileName = `${createFileName(word)}.wav`;
     const filePath = path.join(outputFolder, fileName);
