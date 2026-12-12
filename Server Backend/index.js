@@ -45,7 +45,7 @@ deutLern.set("view engine", "ejs");
 // Here view engine tell the express that I ma using ejs template and look into the views folder for the ejs files when the I use res.render()
 deutLern.set("views", join(__dirname, "views"));
 
-deutLern.use(express.json());
+deutLern.use(express.urlencoded({ extended: true }));
 
 deutLern.use(express.static(join(__dirname, "public")));
 
@@ -75,10 +75,61 @@ deutLern.get("/sign-up",(req,res)=>{
     res.render("sign-up",{title: "Sign-Up", pageCss: "sign.css", pageJs: "sign-up.js"});
 });
 
+deutLern.post("/sign-up", async(req,res)=>{
+    try {
+    const email = req.body.username;
+    const password = req.body.password;
+
+    const checkResult = await db.query("SELECT * FROM users WHERE email = $1", [email]);
+    if(checkResult.rows.length>0){
+        res.send("Email already exists. Please use a different email.");
+    }
+    else {
+        const result = await db.query("INSERT INTO users (email, password) VALUES ($1, $2)", [email, password]);
+        res.redirect("/index");
+        console.log(result);
+    }
+}
+
+    catch (error) {
+        console.error("Error during sign-up:", error);
+        res.status(500).send("Error during sign-up");
+    }
+
+});
 
 deutLern.get("/login",(req,res)=>{
     res.render("login",{title: "Login",pageCSS:"login.css",pageJs:"login.js"});
 });
+
+deutLern.post("/login", async(req,res)=>{
+    try {
+        const email = req.body.username;
+        const password = req.body.password; 
+
+        const checkResult = await db.query("SELECT * FROM users WHERE email = $1", [email]);
+        if(checkResult.rows.length>0){
+            const user = checkResult.rows[0];
+            const storedPassword = user.password;
+
+            if(storedPassword === password){
+                res.redirect("/index");
+            }
+            else{
+                res.send("Invalid password. Please try again.");
+            }
+        }
+            else{
+                res.send("User not found. Please check your email or sign up.");
+            }
+
+    }
+    catch (error) {
+        console.error("Error during login:", error);
+        res.status(500).send("Error during login");
+    }
+});
+
 
 // Folder where audio files will be saved
 const outputFolder = path.join(
@@ -87,7 +138,7 @@ const outputFolder = path.join(
     "audio",
     "vocabulary",
     "A2-Level-Vocab",
-    "Shopping-Clothes"
+    "Travel-Holidays"
 );
 
 // Create the folder if it doesn't exist
@@ -106,7 +157,7 @@ function createFileName(word) {
 }
 
 // Generate audio for every word
-for (const item of shoppingClothes) {
+for (const item of travelVaccation) {
     const word = item.word;
     const fileName = `${createFileName(word)}.wav`;
     const filePath = path.join(outputFolder, fileName);
