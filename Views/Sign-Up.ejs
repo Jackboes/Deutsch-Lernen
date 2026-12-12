@@ -31,15 +31,15 @@
         <div class="wrapper-border-style">
         <div class="row rounded-4 shadow border border-5 overflow-hidden" style="width: 900px; height: 500px; --bs-border-color: #11EE92;">
             <div class="col-6 mx-auto d-flex align-items-center justify-content-center p-5" style="background: white;">
-                <form class="w-100" action="/signup" method="POST"> 
+                <form class="w-100" action="/sign-up" method="POST"> 
                     <h1 class="h3 mb-3 fw-normal style-text">Welcome !</h1> 
                     <div class="form-floating mb-2"> 
-                        <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" fdprocessedid="c0nws"> 
+                        <input type="email" name="username" class="form-control" id="floatingInput" placeholder="name@example.com" fdprocessedid="c0nws"> 
                         <label for="floatingInput">Email address</label> 
                     </div> 
 
                     <div class="form-floating"> 
-                        <input type="password" class="form-control form-control-two" id="floatingPassword" placeholder="Password" fdprocessedid="vfwun8h"> 
+                        <input type="password" name="password" class="form-control form-control-two" id="floatingPassword" placeholder="Password" fdprocessedid="vfwun8h"> 
                         <label for="floatingPassword">Set Password</label> 
                         <div id="passwordHelpBlock" class="form-text mb-2">
                             Your password must be 8-20 characters long.
@@ -47,7 +47,7 @@
                     </div>
 
                     <div class="form-floating mb-3"> 
-                        <input type="password" class="form-control form-control-three" id="floatingPassword" placeholder="Password" fdprocessedid="6dwjco"> 
+                        <input type="password" name="confirm_password" class="form-control form-control-three" id="floatingPassword" placeholder="Password" fdprocessedid="6dwjco"> 
                         <label for="floatingPassword">Confirm Password</label> 
                     </div>
          
