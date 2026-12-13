@@ -17,6 +17,7 @@ import shoppingClothes from "./Vocabulary-Data-Level-Two/shopping-level-two.js";
 import travelVaccation from "./Vocabulary-Data-Level-Two/travelVacc-level-two.js";
 import transportsCity from "./Vocabulary-Data-Level-Two/transportCity-level-two.js";
 import Client from "pg";
+import bcrypt from "bcrypt";
 import { title } from "process";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
@@ -30,6 +31,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const deutLern = express();
 const port = 3000;
+const saltRounds = 3;
 
 dotenv.config();
 // Here .config() is used the read the content written in the file .env its Node.js way to read whats written 
@@ -75,28 +77,40 @@ deutLern.get("/sign-up",(req,res)=>{
     res.render("sign-up",{title: "Sign-Up", pageCss: "sign.css", pageJs: "sign-up.js"});
 });
 
-deutLern.post("/sign-up", async(req,res)=>{
+
+deutLern.post("/sign-up", async (req, res) => {
     try {
-    const email = req.body.username;
-    const password = req.body.password;
+        const email = req.body.username;
+        const password = req.body.password;
 
-    const checkResult = await db.query("SELECT * FROM users WHERE email = $1", [email]);
-    if(checkResult.rows.length>0){
-        res.send("Email already exists. Please use a different email.");
-    }
-    else {
-        const result = await db.query("INSERT INTO users (email, password) VALUES ($1, $2)", [email, password]);
-        res.redirect("/index");
-        console.log(result);
-    }
-}
+        const checkResult = await db.query(
+            "SELECT * FROM users WHERE email = $1",
+            [email]
+        );
 
-    catch (error) {
+        if (checkResult.rows.length > 0) {
+            return res.render("sign-up", {
+                errorMessage: "Email already exists. Please use a different email."
+            });
+        } 
+        else {
+            const hash = await bcrypt.hash(password, saltRounds);
+
+            const result = await db.query(
+                "INSERT INTO users (email, password) VALUES ($1, $2)",
+                [email, hash]
+            );
+
+            console.log(result);
+            res.redirect("/index");
+        }
+
+    } catch (error) {
         console.error("Error during sign-up:", error);
         res.status(500).send("Error during sign-up");
     }
-
 });
+
 
 deutLern.get("/login",(req,res)=>{
     res.render("login",{title: "Login",pageCSS:"login.css",pageJs:"login.js"});
@@ -105,24 +119,29 @@ deutLern.get("/login",(req,res)=>{
 deutLern.post("/login", async(req,res)=>{
     try {
         const email = req.body.username;
-        const password = req.body.password; 
+        const loginpassword = req.body.password; 
 
         const checkResult = await db.query("SELECT * FROM users WHERE email = $1", [email]);
         if(checkResult.rows.length>0){
             const user = checkResult.rows[0];
-            const storedPassword = user.password;
+            const storedHashedPassword = user.password;
 
-            if(storedPassword === password){
-                res.redirect("/index");
-            }
-            else{
-                res.send("Invalid password. Please try again.");
-            }
+            bcrypt.compare(loginpassword, storedHashedPassword, (err, result) => {
+                if(err){
+                    console.error("Comparison is wrong:", err);
+                }
+                else{
+                    if(result){
+                        res.redirect("/index");
+                    }
+                    else{
+                        res.send("Invalid password. Please try again.");
+                    }
+                }
+                
+
+            });
         }
-            else{
-                res.send("User not found. Please check your email or sign up.");
-            }
-
     }
     catch (error) {
         console.error("Error during login:", error);
@@ -241,7 +260,9 @@ deutLern.get("/vocabulary",(req,res)=>{
 
 // #1 Personal Information Vocabulary
 deutLern.get("/personalInfo",(req,res)=>{
-    res.render("VocabularyCardContent/personalInfo",{vocabulary: personalInfo,title:"Personal Information", vocabJs: "personal.js", pageJs:"vocard.js"});
+    res.render("VocabularyCardContent/personalInfo",{vocabulary: personalInfo,title:"Personal Information", vocabJs: "personal.js", pageJs:"vocard.js",
+        audioLevel:"A1-Level-Vocab", audioTopic: "Personal-Information"
+    });
 });
 
 // #2 Family & Relationships Vocabulary
