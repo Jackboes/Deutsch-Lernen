@@ -1,4 +1,4 @@
-import express from "express";
+import express, { response } from "express";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import travelVocab from "./Vocabulary-Data-Level-One/resien.js";
@@ -21,6 +21,7 @@ import bcrypt from "bcrypt";
 import { title } from "process";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import * as deepl from 'deepl-node';
 import fs from "fs";
 import path from "path";
 
@@ -43,6 +44,7 @@ const ai = new GoogleGenAI({
 });
 
 
+
 deutLern.set("view engine", "ejs");
 // Here view engine tell the express that I ma using ejs template and look into the views folder for the ejs files when the I use res.render()
 deutLern.set("views", join(__dirname, "views"));
@@ -50,6 +52,8 @@ deutLern.set("views", join(__dirname, "views"));
 deutLern.use(express.urlencoded({ extended: true }));
 
 deutLern.use(express.static(join(__dirname, "public")));
+
+deutLern.use(express.json());
 
 deutLern.get("/index", async (req, res) => {
     try {
@@ -229,12 +233,17 @@ for (const item of travelVaccation) {
 console.log("Audio generation finished.");
 
 
+
+
+// console.log(result.text);
+
+
 // Database connection setup using pg 
 const { Pool } = Client;
 const db = new Pool({
     user: process.env.DB_USER,
     host: process.env.DB_HOST, 
-    database: process.env.DB_NAME,
+    database: process.env.DB_NAME,  
     password: process.env.DB_PASSWORD,
     port: process.env.DB_PORT
 });
@@ -465,6 +474,30 @@ deutLern.get("/schoolUniversity-a2",(req,res)=>{
 
 deutLern.get("/A2-Level-Flashcards",(req,res)=>{
     res.render("flashcards-A2-level",{title:"A2 Level Flashcards",pageCss:"flashcards-a2-level.css",pageJs:"flashcards-a2-level.js"});
+});
+
+// Translation API
+
+const authKey = process.env.DEEPL_KEY;
+const deeplClient = new deepl.DeepLClient(authKey);
+
+
+
+
+deutLern.get("/translator",(req,res)=>{
+    res.render("translator",{title:"Translator",pageCss:"translator.css",pageJs:"translator.js"});
+});
+
+deutLern.post("/translator", async(req,res)=>{
+    const source = req.body.text;
+
+    const translationResult = await deeplClient.translateText(source, null, 'en-gb');
+
+    res.json({
+        translation: translationResult.text
+    });
+
+    
 });
 
 
