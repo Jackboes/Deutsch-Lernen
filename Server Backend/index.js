@@ -19,14 +19,15 @@ import transportsCity from "./Vocabulary-Data-Level-Two/transportCity-level-two.
 import Client from "pg";
 import bcrypt from "bcrypt";
 import session from "express-session";
-import passport from "passport";
-import { Strategy } from "passport-local";
+import {Strategy} from "passport-local";
+import { Strategy as GoogleStrategy  } from "passport-google-oauth20";
 import { title } from "process";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
 import * as deepl from 'deepl-node';
 import fs from "fs";
 import path from "path";
+import passport from "passport";
 
 
 
@@ -67,6 +68,18 @@ deutLern.use(session({
 
 deutLern.use(passport.initialize());
 deutLern.use(passport.session());
+
+deutLern.get('/login/google', passport.authenticate('google', 
+    {scope: ['profile', 'email']}
+));
+
+deutLern.get('/auth/google/callback',
+  passport.authenticate('google', { failureRedirect: '/login', failureMessage: true }),
+    (req, res)=> {
+    res.redirect('/index');
+  });
+
+
 
 deutLern.get("/index", async (req, res) => {
 
@@ -175,7 +188,59 @@ passport.use(new Strategy( async function verify(username, password, cb){
         return cb(err);
     }
     
-}))
+})
+);
+
+
+passport.use(new GoogleStrategy({
+    clientID: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    callbackURL: "http://localhost:3000/auth/google/callback"
+
+}, async function verify(accessToken, refreshToken, profile, cb) {
+
+    try {
+        const result = await db.query(
+            'SELECT * FROM users WHERE google_id = $1',
+            [profile.id]
+        );
+
+        const cred = result.rows[0];
+
+        if (!cred) {
+
+            const newUser = await db.query(
+                'UPDATE users SET google_id = $1 WHERE email = $2',
+                [profile.id, profile.emails[0].value]   
+            );
+
+            const id = newUser.rows[0].id;
+
+            await db.query(
+                'UPDATE users SET google_id = $1 WHERE id = $2',
+                [profile.id, id]
+            );
+
+            const user = {
+                id: id,
+                email: profile.emails[0].value
+            };
+
+            return cb(null, user);
+        }
+
+        else {
+           return cb(null, cred);
+        }
+
+
+    } catch (err) {
+         console.log(err);
+         return cb(err);
+    }
+
+}));
+
 
 
 passport.serializeUser((user,cb)=>{
