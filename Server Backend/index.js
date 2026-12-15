@@ -18,6 +18,9 @@ import travelVaccation from "./Vocabulary-Data-Level-Two/travelVacc-level-two.js
 import transportsCity from "./Vocabulary-Data-Level-Two/transportCity-level-two.js";
 import Client from "pg";
 import bcrypt from "bcrypt";
+import session from "express-session";
+import passport from "passport";
+import { Strategy } from "passport-local";
 import { title } from "process";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
@@ -55,7 +58,22 @@ deutLern.use(express.static(join(__dirname, "public")));
 
 deutLern.use(express.json());
 
+deutLern.use(session({
+    secret: "LOGIN_CREDIT",
+    resave:  false,
+    saveUninitialized: true
+})
+);
+
+deutLern.use(passport.initialize());
+deutLern.use(passport.session());
+
 deutLern.get("/index", async (req, res) => {
+
+    if(!req.isAuthenticated()){
+        return res.redirect("/login");
+    }
+
     try {
         const result = await db.query("SELECT * FROM facts_germany");
         res.render("index",{title: "Deutsch Lernen", fact: result.rows, pageCss: "home.css", pageJs: "index.js"});
@@ -106,7 +124,7 @@ deutLern.post("/sign-up", async (req, res) => {
             );
 
             console.log(result);
-            res.redirect("/index");
+            res.redirect("/login");
         }
 
     } catch (error) {
@@ -120,37 +138,52 @@ deutLern.get("/login",(req,res)=>{
     res.render("login",{title: "Login",pageCSS:"login.css",pageJs:"login.js"});
 });
 
-deutLern.post("/login", async(req,res)=>{
+deutLern.post("/login",passport.authenticate("local",{
+    successRedirect: "/index",
+    failureRedirect: "/login",
+    errorMessage: "Account does not exits. Try sign-up"
+})   
+);
+
+passport.use(new Strategy( async function verify(username, password, cb){
     try {
-        const email = req.body.username;
-        const loginpassword = req.body.password; 
 
-        const checkResult = await db.query("SELECT * FROM users WHERE email = $1", [email]);
-        if(checkResult.rows.length>0){
-            const user = checkResult.rows[0];
-            const storedHashedPassword = user.password;
+                const checkResult = await db.query("SELECT * FROM users WHERE email = $1", [username]);
+                if(checkResult.rows.length>0){
+                    const user = checkResult.rows[0];
+                    const storedHashedPassword = user.password;
 
-            bcrypt.compare(loginpassword, storedHashedPassword, (err, result) => {
-                if(err){
-                    console.error("Comparison is wrong:", err);
-                }
-                else{
-                    if(result){
-                        res.redirect("/index");
+                    bcrypt.compare(password, storedHashedPassword, (err, result) => {
+                    if(err){
+                        return cb(err);
                     }
                     else{
-                        res.send("Invalid password. Please try again.");
+                        if(result){
+                            return cb(null, user);
+                        }
+                        else{
+                            return cb(null, false);
+                        }
                     }
+                    });
                 }
-                
-
-            });
+                else{
+                    return cb(null,false);
+                }
         }
+    catch (err) {
+        return cb(err);
     }
-    catch (error) {
-        console.error("Error during login:", error);
-        res.status(500).send("Error during login");
-    }
+    
+}))
+
+
+passport.serializeUser((user,cb)=>{
+    return cb(null, user);
+});
+
+passport.deserializeUser((user,cb)=>{
+    return cb(null,user);
 });
 
 
@@ -499,6 +532,9 @@ deutLern.post("/translator", async(req,res)=>{
 
     
 });
+
+
+
 
 
 deutLern.listen(port, () => {
